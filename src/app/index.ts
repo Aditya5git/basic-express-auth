@@ -1,6 +1,6 @@
 import express from "express";
-import type{Express} from 'express'
-    import { appendFile } from "node:fs";
+import type { Express } from "express";
+import { authRouter } from "../auth/routes.js";
 
 
 export function createApplication(): Express {
@@ -14,7 +14,7 @@ export function createApplication(): Express {
     return res.json({message: 'welcome to adityas auth service'})
 })
      
-    app.use('/auth',authRouter)
+    app.use('/auth', authRouter);
 
     return app 
 }
