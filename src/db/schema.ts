@@ -3,7 +3,7 @@ import { timestamp,pgTable, uuid,varchar,text,boolean } from "drizzle-orm/pg-cor
 
 
 
-export const userTable=pgTable('users',{
+export const usersTable=pgTable('users',{
     id:uuid('id').primaryKey().defaultRandom(),
     //uuid ka conflict rate km hota hai 
     //isliye hum use karenge
