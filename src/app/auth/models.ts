@@ -7,3 +7,8 @@ export const signupPayLoadModel=z.object({
     email:z.email(),
     password:z.string().min(6)
 })
+
+export const signinPayLoadModel=z.object({
+    email:z.email(),
+    password:z.string().min(6)
+})
