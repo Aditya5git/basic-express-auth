@@ -6,6 +6,8 @@ import { randomBytes,createHmac } from 'node:crypto'
 import { eq } from 'drizzle-orm'
 import { createUserToken } from './utils/token.js'
 
+import type { userTokenPayload } from './utils/token.js'; 
+
 class AuthentiatonController{
    public async handleSignup(req:Request,res:Response)
    {
@@ -57,6 +59,19 @@ class AuthentiatonController{
             const token=createUserToken({id:userSelect.id})
 
             return res.json({message:'Signin Success',data:{token:1}})
+   }
+
+   public async handleMe(req:Request,res:Response)
+   {
+      const {id}=req.user! as UserTokenPayload
+
+      const [userResult]=await db.select().from(usersTable).where(eq(usersTable.id,id))
+
+      return res.json({
+         firstName:userResult?.firstName
+         lastName:userResult?.lastName,
+         email:userResult?.email
+      })
    }
 }
 
