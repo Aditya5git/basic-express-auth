@@ -4,6 +4,7 @@ import { db } from '../../db/index.js'
 import { usersTable } from '../../db/schema.js';
 import { randomBytes,createHmac } from 'node:crypto'
 import { eq } from 'drizzle-orm'
+import { createUserToken } from './utils/token.js'
 
 class AuthentiatonController{
    public async handleSignup(req:Request,res:Response)
@@ -52,6 +53,9 @@ class AuthentiatonController{
                return res.status(401).json({message:'email or password is incorrect'})
 
             //TODO:token banao
+            
+            const token=createUserToken({id:userSelect.id})
+
             return res.json({message:'Signin Success',data:{token:1}})
    }
 }
